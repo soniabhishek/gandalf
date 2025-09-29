@@ -1,0 +1,103 @@
+import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from 'react';
+import { Message } from '../types';
+import VideoCard from './VideoCard';
+
+interface ChatWindowProps {
+  messages: Message[];
+  onSend: (text: string) => void;
+}
+
+const quickPrompts = [
+  'Give me the company overview',
+  'Who are the founders?',
+  'Show me the market size',
+  'What traction do you have?',
+  'What does the product automate?',
+  'How are you monetizing?',
+  'Any funding details?'
+];
+
+const ChatWindow = ({ messages, onSend }: ChatWindowProps) => {
+  const [draft, setDraft] = useState('');
+  const endRef = useRef<HTMLDivElement | null>(null);
+  const inputRef = useRef<HTMLTextAreaElement | null>(null);
+
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages]);
+
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    if (!draft.trim()) {
+      return;
+    }
+    onSend(draft);
+    setDraft('');
+  };
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault();
+      if (draft.trim()) {
+        onSend(draft);
+        setDraft('');
+      }
+    }
+  };
+
+  const renderText = (text: string) => {
+    return text.split('\n').map((line, index) => (
+      <p key={index}>{line}</p>
+    ));
+  };
+
+  return (
+    <div className="chat-shell">
+      <div className="chat-header">
+        <div>
+          <h2>Investor Dialogue</h2>
+          <p>Ask anything pharma-compliance, I'll keep it witty and due-diligence ready.</p>
+        </div>
+        <button
+          type="button"
+          className="focus-button"
+          onClick={() => inputRef.current?.focus()}
+        >
+          Focus Spell
+        </button>
+      </div>
+
+      <div className="chat-body">
+        {messages.map((message) => (
+          <div key={message.id} className={`bubble ${message.sender} ${message.tone ?? 'default'}`}>
+            {renderText(message.text)}
+            {message.media ? <VideoCard media={message.media} /> : null}
+          </div>
+        ))}
+        <div ref={endRef} />
+      </div>
+
+      <div className="prompt-ribbon">
+        {quickPrompts.map((prompt) => (
+          <button key={prompt} type="button" onClick={() => onSend(prompt)}>
+            {prompt}
+          </button>
+        ))}
+      </div>
+
+      <form className="chat-input" onSubmit={handleSubmit}>
+        <textarea
+          ref={inputRef}
+          value={draft}
+          onChange={(event) => setDraft(event.target.value)}
+          onKeyDown={handleKeyDown}
+          placeholder="Drop your next compliance question..."
+          rows={2}
+        />
+        <button type="submit">Cast Reply</button>
+      </form>
+    </div>
+  );
+};
+
+export default ChatWindow;
