@@ -14,6 +14,7 @@ export interface Message {
   timestamp: number;
   tone?: 'default' | 'alert' | 'celebrate';
   media?: MediaAttachment;
+  isStreaming?: boolean;
 }
 
 export interface KnowledgeEntry {
@@ -39,10 +40,10 @@ export type IntentKey =
   | 'compliance'
   | 'roadmap'
   | 'market'
+  | 'competitors'
   | 'businessModel'
   | 'traction'
   | 'funding'
   | 'contact'
   | 'vision'
-  | 'video'
-  | 'guardrail';
+  | 'video';

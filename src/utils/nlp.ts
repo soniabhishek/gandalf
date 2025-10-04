@@ -38,6 +38,19 @@ const INTENTS: IntentDefinition[] = [
     keywords: ['market', 'tam', 'sam', 'som', 'size', 'opportunity', 'pharma 4.0']
   },
   {
+    key: 'competitors',
+    keywords: [
+      'competitor',
+      'competitors',
+      'competition',
+      'alternatives',
+      'similar companies',
+      'who else',
+      'other players',
+      'differentiation'
+    ]
+  },
+  {
     key: 'businessModel',
     keywords: ['business model', 'pricing', 'revenue', 'arr', 'subscription']
   },
@@ -69,6 +82,8 @@ const DOMAIN_KEYWORDS = [
   'drug',
   'gmp',
   'invest',
+  'investment',
+  'investor',
   'market',
   'quality',
   'regulation',
@@ -76,7 +91,33 @@ const DOMAIN_KEYWORDS = [
   'apqr',
   'ebmr',
   'lifescience',
-  'life science'
+  'life science',
+  'product',
+  'platform',
+  'automation',
+  'automate',
+  'pricing',
+  'price',
+  'revenue',
+  'monetize',
+  'monetizing',
+  'monetization',
+  'business model',
+  'strategy',
+  'competitor',
+  'competition',
+  'alternative',
+  'alternatives',
+  'differentiation',
+  'roadmap',
+  'founder',
+  'team',
+  'customer',
+  'traction',
+  'funding',
+  'raise',
+  'round',
+  'product automate'
 ];
 
 const FRIENDLY_KEYWORDS = ['hi', 'hello', 'hey', 'gandalf', 'wizard'];
@@ -100,20 +141,14 @@ export function analyzeIntent(message: string): IntentAnalysis {
   const normalized = normalize(message);
 
   if (!normalized) {
-    return { intent: null, guardrail: true };
+    return { intent: null, guardrail: false };
   }
 
   const hasDomain = DOMAIN_KEYWORDS.some((keyword) => normalized.includes(keyword));
   const isFriendly = FRIENDLY_KEYWORDS.some((keyword) => normalized.includes(keyword));
   const offTopic = STOP_KEYWORDS.some((keyword) => normalized.includes(keyword));
 
-  if (!hasDomain && !isFriendly) {
-    return { intent: 'guardrail', guardrail: true };
-  }
-
-  if (offTopic && !hasDomain) {
-    return { intent: 'guardrail', guardrail: true };
-  }
+  const domainSignal = hasDomain || isFriendly;
 
   let bestIntent: IntentKey | null = null;
   let bestScore = 0;
@@ -133,7 +168,7 @@ export function analyzeIntent(message: string): IntentAnalysis {
 
   return {
     intent: bestIntent,
-    guardrail: false
+    guardrail: (!domainSignal && !bestIntent) || (offTopic && !hasDomain)
   };
 }
 

@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { knowledgeBase, videoReferences } from '../data/knowledgeBase';
 import { analyzeIntent, getIntentDefinition } from '../utils/nlp';
-import { generateGandalfReply, isOpenAIConfigured } from '../services/openaiClient';
+import { streamGandalfReply, isOpenAIConfigured } from '../services/openaiClient';
 import { IntentKey, Message } from '../types';
 
 const humorOpeners = [
@@ -10,18 +10,6 @@ const humorOpeners = [
   '*Lab-approved punchline incoming*',
   '*Crystal ball of audits says*',
   '*GMP shield raised* '
-];
-
-const guardrailReplies = [
-  'I only cast spells about pharma compliance. Ask me about APQRs, audits, or our wizardly founders!',
-  "That topic isn't GMP-certified. Let's swing back to pharma, quality, or investment insights.",
-  "Off-label chat detected! Point me toward compliance quests or PlutoxAI strategy instead."
-];
-
-const fallbackReplies = [
-  "Let me line up the compliance constellations for you. Want the elevator pitch, founders, or market intel?",
-  "I can riff on our product, market, funding, or why auditors high-five us. Where should we dive?",
-  "Pick your potion: company overview, product mechanics, market size, or funding story?"
 ];
 
 function randomPick<T>(list: T[]): T {
@@ -89,15 +77,6 @@ export function useChatEngine(): ChatEngine {
     setMessages((prev) => [...prev, userMessage]);
 
     const { intent, guardrail } = analyzeIntent(trimmed);
-
-    if (guardrail && intent === 'guardrail') {
-      setMessages((prev) => [
-        ...prev,
-        makeBotMessage(randomPick(guardrailReplies), { tone: 'alert' })
-      ]);
-      return;
-    }
-
     const definition = getIntentDefinition(intent);
 
     if (definition?.responseType === 'video') {
@@ -118,36 +97,68 @@ export function useChatEngine(): ChatEngine {
       return;
     }
 
-    if (!intent) {
+    const history = [...messages, userMessage];
+    const scopedIntent: IntentKey = intent && knowledgeBase[intent] ? intent : 'overview';
+
+    if (!isOpenAIConfigured()) {
       setMessages((prev) => [
         ...prev,
-        makeBotMessage(randomPick(fallbackReplies))
+        formatKnowledge(scopedIntent, guardrail ? 'alert' : 'default')
       ]);
       return;
     }
 
-    const history = [...messages, userMessage];
-    const knowledgeEntry = knowledgeBase[intent];
-
-    if (!isOpenAIConfigured()) {
-      const fallback = knowledgeEntry ? formatKnowledge(intent) : makeBotMessage(randomPick(fallbackReplies));
-      setMessages((prev) => [...prev, fallback]);
-      return;
-    }
+    const placeholderId = crypto.randomUUID();
+    setMessages((prev) => [
+      ...prev,
+      makeBotMessage('', { id: placeholderId, isStreaming: true })
+    ]);
 
     try {
-      const reply = await generateGandalfReply({
+      await streamGandalfReply({
         messages: history,
-        intent
+        intent: intent ?? 'overview',
+        guardrail,
+        onToken: (delta) => {
+          setMessages((prev) =>
+            prev.map((message) =>
+              message.id === placeholderId
+                ? {
+                    ...message,
+                    text: `${message.text ?? ''}${delta}`
+                  }
+                : message
+            )
+          );
+        },
+        onComplete: (finalText) => {
+          setMessages((prev) =>
+            prev.map((message) =>
+              message.id === placeholderId
+                ? {
+                    ...message,
+                    text: finalText,
+                    isStreaming: false
+                  }
+                : message
+            )
+          );
+        }
       });
-
-      setMessages((prev) => [...prev, makeBotMessage(reply)]);
     } catch (error) {
       console.error(error);
-      const fallback = knowledgeEntry
-        ? formatKnowledge(intent, 'alert')
-        : makeBotMessage(randomPick(fallbackReplies), { tone: 'alert' });
-      setMessages((prev) => [...prev, fallback]);
+      const fallback = formatKnowledge(scopedIntent, 'alert');
+      setMessages((prev) =>
+        prev.map((message) =>
+          message.id === placeholderId
+            ? {
+                ...fallback,
+                id: placeholderId,
+                isStreaming: false
+              }
+            : message
+        )
+      );
     }
   }, [messages]);
 

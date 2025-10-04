@@ -1,4 +1,6 @@
 import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from 'react';
+import ReactMarkdown, { type Components } from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { Message } from '../types';
 import VideoCard from './VideoCard';
 
@@ -16,6 +18,14 @@ const quickPrompts = [
   'How are you monetizing?',
   'Any funding details?'
 ];
+
+const markdownComponents: Components = {
+  a: ({ node: _node, ...props }) => (
+    <a {...props} target="_blank" rel="noopener noreferrer">
+      {props.children}
+    </a>
+  )
+};
 
 const ChatWindow = ({ messages, onSend }: ChatWindowProps) => {
   const [draft, setDraft] = useState('');
@@ -45,12 +55,6 @@ const ChatWindow = ({ messages, onSend }: ChatWindowProps) => {
     }
   };
 
-  const renderText = (text: string) => {
-    return text.split('\n').map((line, index) => (
-      <p key={index}>{line}</p>
-    ));
-  };
-
   return (
     <div className="chat-shell">
       <div className="chat-header">
@@ -70,8 +74,23 @@ const ChatWindow = ({ messages, onSend }: ChatWindowProps) => {
       <div className="chat-body">
         {messages.map((message) => (
           <div key={message.id} className={`bubble ${message.sender} ${message.tone ?? 'default'}`}>
-            {renderText(message.text)}
+            {message.text ? (
+              <ReactMarkdown
+                className="bubble-markdown"
+                remarkPlugins={[remarkGfm]}
+                components={markdownComponents}
+              >
+                {message.text}
+              </ReactMarkdown>
+            ) : null}
             {message.media ? <VideoCard media={message.media} /> : null}
+            {message.isStreaming ? (
+              <div className="bubble-loader" aria-hidden="true">
+                <span className="spark spark-1" />
+                <span className="spark spark-2" />
+                <span className="spark spark-3" />
+              </div>
+            ) : null}
           </div>
         ))}
         <div ref={endRef} />

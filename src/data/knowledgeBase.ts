@@ -89,6 +89,19 @@ export const knowledgeBase: KnowledgeBase = {
     ],
     source: "Gandalf.pdf page 6 (precedenceresearch.com)"
   },
+  competitors: {
+    summary:
+      "PlutoxAI encounters both legacy quality suites and newer digital-first compliance platforms when positioning its APQR and eBMR automation stack.",
+    highlights: [
+      "Legacy incumbents: Veeva QualityOne, MasterControl, and Sparta Systems' TrackWise Digital dominate global QMS deployments but require long implementations and heavy services.",
+      "Audit analytics specialists like ValGenesis, Kneat, and TraceLink digital quality modules address parts of the workflow yet lack unified APQR-to-patent coverage.",
+      "AI-native entrants (e.g., Aizon, Apprentice) focus on manufacturing intelligence; PlutoxAI differentiates by fusing cross-system data lineage with compliance-ready reporting out of the box."
+    ],
+    metrics: [
+      "Typical legacy rollouts run 9-18 months per plant versus PlutoxAI's 2-3 week target go-live."
+    ],
+    source: "Internal market landscaping + public product docs (Veeva, MasterControl, TrackWise, ValGenesis)"
+  },
   businessModel: {
     summary:
       "Hybrid SaaS plus expert onboarding: upfront setup per plant plus annual subscription and expansion modules.",

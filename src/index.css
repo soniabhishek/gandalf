@@ -246,8 +246,95 @@ button {
   backdrop-filter: blur(6px);
 }
 
-.bubble p {
+.bubble-markdown {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.bubble-markdown p {
   margin: 0;
+}
+
+.bubble-markdown ul,
+.bubble-markdown ol {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.bubble-markdown li {
+  padding-left: 0.05rem;
+}
+
+.bubble-markdown a {
+  color: #aec6ff;
+  text-decoration: none;
+}
+
+.bubble-markdown a:hover {
+  text-decoration: underline;
+}
+
+.bubble-markdown code {
+  padding: 0.1rem 0.35rem;
+  border-radius: 6px;
+  background: rgba(10, 14, 30, 0.6);
+  border: 1px solid rgba(130, 160, 255, 0.35);
+  font-size: 0.9rem;
+}
+
+.bubble-markdown blockquote {
+  margin: 0;
+  padding: 0.4rem 0.85rem;
+  border-left: 3px solid rgba(150, 175, 255, 0.6);
+  background: rgba(12, 18, 42, 0.65);
+  border-radius: 10px;
+}
+
+.bubble-markdown pre {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  background: rgba(9, 14, 34, 0.8);
+  border-radius: 12px;
+  border: 1px solid rgba(120, 150, 255, 0.3);
+  overflow-x: auto;
+}
+
+.bubble-loader {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.2rem;
+}
+
+.spark {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #f7f7ff, rgba(174, 198, 255, 0.6));
+  box-shadow: 0 0 14px rgba(150, 180, 255, 0.7);
+  opacity: 0.5;
+  animation: sparkle 1.3s ease-in-out infinite;
+}
+
+.spark.spark-2 {
+  animation-delay: 0.25s;
+}
+
+.spark.spark-3 {
+  animation-delay: 0.5s;
+}
+
+.bubble.bot .bubble-loader {
+  align-self: flex-start;
+}
+
+.bubble.user .bubble-loader {
+  align-self: flex-end;
 }
 
 .bubble.bot {
@@ -395,6 +482,25 @@ button {
   }
   50% {
     transform: translateY(-6px);
+  }
+}
+
+@keyframes sparkle {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0.35;
+  }
+  40% {
+    transform: translateY(-3px) scale(1.05);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(0) scale(0.9);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(1px) scale(0.75);
+    opacity: 0.3;
   }
 }
 
