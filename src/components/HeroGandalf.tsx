@@ -1,5 +1,38 @@
 import { MouseEvent, useState } from 'react';
 
+const ZapIcon = () => (
+  <svg className="badge-icon" viewBox="0 0 16 16" aria-hidden="true">
+    <path
+      d="M9.8 1.2 3.8 9.2c-.3.4 0 .9.5.9h2.8l-.9 4.6c-.1.5.5.8.8.4l6.1-8.8c.3-.4 0-.9-.5-.9H9.6l1-3.8c.1-.5-.5-.8-.8-.4Z"
+      fill="currentColor"
+    />
+  </svg>
+);
+
+const CheckIcon = () => (
+  <svg className="badge-icon" viewBox="0 0 16 16" aria-hidden="true">
+    <path
+      d="M6.6 11.4 3.3 8.1a.6.6 0 0 1 0-.9l.9-.9c.2-.2.6-.2.9 0l1.9 1.9 4.8-4.8c.2-.2.6-.2.9 0l.9.9c.2.2.2.6 0 .9l-6.2 6.2c-.2.2-.6.2-.9 0Z"
+      fill="currentColor"
+    />
+  </svg>
+);
+
+const BullseyeIcon = () => (
+  <svg className="badge-icon" viewBox="0 0 16 16" aria-hidden="true">
+    <path
+      d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm0 10.6a4.1 4.1 0 1 1 0-8.2 4.1 4.1 0 0 1 0 8.2Zm0-5.7a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z"
+      fill="currentColor"
+    />
+  </svg>
+);
+
+const heroBadges = [
+  { text: 'PlutoxAI APQR 80% faster', Icon: ZapIcon },
+  { text: 'Audit-ready in one click', Icon: CheckIcon },
+  { text: '$81B market quest', Icon: BullseyeIcon }
+];
+
 const HeroGandalf = () => {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
@@ -89,9 +122,12 @@ const HeroGandalf = () => {
         </div>
       </div>
       <div className="floating-badges">
-        <div className="badge">PlutoxAI APQR 80% faster [zap]</div>
-        <div className="badge">Audit-ready in one click [check]</div>
-        <div className="badge">$81B market quest [bullseye]</div>
+        {heroBadges.map(({ text, Icon }) => (
+          <div key={text} className="badge">
+            <Icon />
+            <span>{text}</span>
+          </div>
+        ))}
       </div>
     </div>
   );
