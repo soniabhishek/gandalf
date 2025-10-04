@@ -10,8 +10,12 @@ const App = () => {
     <div className="app-frame">
       <HighlightsStrip />
       <main className="app-layout">
-        <HeroGandalf />
-        <ChatWindow messages={messages} onSend={sendMessage} />
+        <section className="chat-panel">
+          <ChatWindow messages={messages} onSend={sendMessage} />
+        </section>
+        <aside className="hero-panel">
+          <HeroGandalf />
+        </aside>
       </main>
     </div>
   );

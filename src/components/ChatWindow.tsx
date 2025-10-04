@@ -33,6 +33,10 @@ const ChatWindow = ({ messages, onSend }: ChatWindowProps) => {
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
@@ -43,6 +47,7 @@ const ChatWindow = ({ messages, onSend }: ChatWindowProps) => {
     }
     onSend(draft);
     setDraft('');
+    inputRef.current?.focus();
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
@@ -51,6 +56,7 @@ const ChatWindow = ({ messages, onSend }: ChatWindowProps) => {
       if (draft.trim()) {
         onSend(draft);
         setDraft('');
+        inputRef.current?.focus();
       }
     }
   };
@@ -98,7 +104,15 @@ const ChatWindow = ({ messages, onSend }: ChatWindowProps) => {
 
       <div className="prompt-ribbon">
         {quickPrompts.map((prompt) => (
-          <button key={prompt} type="button" onClick={() => onSend(prompt)}>
+          <button
+            key={prompt}
+            type="button"
+            onClick={() => {
+              setDraft('');
+              onSend(prompt);
+              inputRef.current?.focus();
+            }}
+          >
             {prompt}
           </button>
         ))}
