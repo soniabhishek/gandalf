@@ -2,22 +2,22 @@ const highlights = [
   {
     label: 'Pharma 4.0 TAM (2025)',
     value: '$19.64B',
-    note: '19.2% CAGR to $81.2B by 2034'
+    note: 'PlutoxAI rides 19.2% CAGR toward $81.2B by 2034'
   },
   {
     label: 'APQR Efficiency Gain',
     value: '80% less manual effort',
-    note: 'QA workforce can shrink ~50%'
+    note: 'PlutoxAI automation unlocks ~50% QA savings'
   },
   {
     label: 'Active Deals',
     value: '1 signed - 5 pilots',
-    note: 'Microlabs + multi-region pipeline'
+    note: 'Microlabs live, PlutoxAI pilots spanning regions'
   },
   {
     label: 'Seed Round',
     value: '$1M raising',
-    note: 'Fuel for tech, sales, compliance content'
+    note: 'Fueling PlutoxAI tech, GTM, and compliance content'
   }
 ];
 

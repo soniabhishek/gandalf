@@ -33,7 +33,7 @@ const HeroGandalf = () => {
           role="img"
           aria-labelledby="wizardTitle"
         >
-          <title id="wizardTitle">Gandalf the Compliance Guide</title>
+          <title id="wizardTitle">PlutoxAI's Gandalf, the compliance guide</title>
           <defs>
             <radialGradient id="orb" cx="50%" cy="50%" r="60%">
               <stop offset="0%" stopColor="#96f7ff" stopOpacity="1" />
@@ -76,21 +76,21 @@ const HeroGandalf = () => {
           <circle cx="248" cy="70" r="16" fill="#eaf4ff" stroke="#87f8ff" strokeWidth="4" />
         </svg>
         <div className="hero-copy">
-          <h1>Gandalf, Compliance Bard</h1>
+          <h1>PlutoxAI Investor Agent</h1>
           <p>
-            Turning audit dread into due-diligence delight. Wave the staff for product, market, and
-            founder intel.
+            Meet Gandalf, the witty compliance bard guiding investors through PlutoxAI's platform -
+            market, product, founders, and traction on tap.
           </p>
           <div className="hero-tags">
+            <span>PlutoxAI Platform</span>
             <span>APQR automation</span>
-            <span>Pharma 4.0</span>
-            <span>Investor-ready humor</span>
+            <span>Investor-grade humor</span>
           </div>
         </div>
       </div>
       <div className="floating-badges">
-        <div className="badge">APQR 80% faster [zap]</div>
-        <div className="badge">Audit-ready in 1 click [check]</div>
+        <div className="badge">PlutoxAI APQR 80% faster [zap]</div>
+        <div className="badge">Audit-ready in one click [check]</div>
         <div className="badge">$81B market quest [bullseye]</div>
       </div>
     </div>

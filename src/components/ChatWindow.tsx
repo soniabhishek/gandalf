@@ -37,7 +37,7 @@ const ChatWindow = ({ messages, onSend }: ChatWindowProps) => {
   }, []);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: 'smooth' });
+    endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }, [messages]);
 
   const handleSubmit = (event: FormEvent) => {
@@ -65,8 +65,11 @@ const ChatWindow = ({ messages, onSend }: ChatWindowProps) => {
     <div className="chat-shell">
       <div className="chat-header">
         <div>
-          <h2>Investor Dialogue</h2>
-          <p>Ask anything pharma-compliance, I'll keep it witty and due-diligence ready.</p>
+          <h2>PlutoxAI Investor Desk</h2>
+          <p>
+            Probe PlutoxAI's compliance automation story and I'll keep the diligence witty yet
+            on-label.
+          </p>
         </div>
         <button
           type="button"
